@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>焦氏易林</title>
+    <meta
+      name="description"
+      content="通过上卦下卦排出前卦、后卦，快速检索《焦氏易林》卦象解释。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">JIAO SHI YI LIN</p>
+            <h1>焦氏易林</h1>
+          </div>
+          <button id="open-info-modal" class="info-trigger" type="button" aria-label="使用说明">？</button>
+          <dialog id="info-modal" class="info-modal" aria-label="使用说明">
+            <div class="info-modal-card">
+              <button id="close-info-modal" class="info-modal-close" type="button" aria-label="关闭">
+                ×
+              </button>
+              <p>先选前卦的上卦、下卦，排出本卦。</p>
+              <p>如果再选后卦的上卦、下卦，会直接显示这一条之卦卦辞。</p>
+              <p>如果只排前卦或只排后卦，会自动展开对应的 64 条结果。</p>
+              <p>首屏不想手动排卦时，也可以在六十四卦总览里直接设为前卦或后卦。</p>
+            </div>
+          </dialog>
+        </div>
+      </section>
+
+      <section class="workspace-shell">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">前卦</p>
+              <h2>本卦排盘</h2>
+            </div>
+            <button
+              class="icon-button"
+              id="clear-front"
+              type="button"
+              aria-label="清空前卦"
+              data-tooltip="清空前卦"
+              title="清空前卦"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 5l5 5"></path>
+                <path d="M9 10l5 5"></path>
+                <path d="M7 12l5 5"></path>
+                <path d="M5 14l5 5"></path>
+                <path d="M14 5l-8 8"></path>
+                <path d="M19 10l-8 8"></path>
+              </svg>
+            </button>
+          </div>
+          <div id="front-builder" class="builder"></div>
+        </article>
+
+        <button
+          id="swap-hexagrams"
+          class="swap-bridge icon-button"
+          type="button"
+          aria-label="前后互换"
+          data-tooltip="前后互换"
+          title="前后互换"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 7h10"></path>
+            <path d="M14 4l3 3-3 3"></path>
+            <path d="M17 17H7"></path>
+            <path d="M10 14l-3 3 3 3"></path>
+          </svg>
+        </button>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">后卦</p>
+              <h2>之卦排盘</h2>
+            </div>
+            <button
+              class="icon-button"
+              id="clear-back"
+              type="button"
+              aria-label="清空后卦"
+              data-tooltip="清空后卦"
+              title="清空后卦"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 5l5 5"></path>
+                <path d="M9 10l5 5"></path>
+                <path d="M7 12l5 5"></path>
+                <path d="M5 14l5 5"></path>
+                <path d="M14 5l-8 8"></path>
+                <path d="M19 10l-8 8"></path>
+              </svg>
+            </button>
+          </div>
+          <div id="back-builder" class="builder"></div>
+        </article>
+      </section>
+
+      <section class="results-shell">
+        <div class="results-head">
+          <div>
+            <p class="panel-kicker">检索结果</p>
+            <h2 id="results-title">请选择前卦或后卦</h2>
+            <p id="results-meta" class="results-meta"></p>
+          </div>
+          <div class="results-actions">
+            <button
+              id="copy-results"
+              class="icon-button"
+              type="button"
+              hidden
+              aria-label="复制结果"
+              data-tooltip="复制结果"
+              title="复制结果"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 7h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"></path>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="results" class="results"></div>
+      </section>
+
+      <dialog id="entry-modal" class="info-modal entry-modal" aria-label="卦辞释义">
+        <div class="info-modal-card entry-modal-card">
+          <button id="close-entry-modal" class="info-modal-close" type="button" aria-label="关闭">
+            ×
+          </button>
+          <div id="entry-modal-body"></div>
+        </div>
+      </dialog>
+
+      <footer class="footer">
+        <details class="meta-card">
+          <summary>数据说明</summary>
+          <div id="meta-panel" class="meta-panel"></div>
+        </details>
+      </footer>
+    </main>
+
+    <script src="./data/jiaoshiyilin-data.js"></script>
+    <script src="./data/jiaoshiyilin-commentary.js"></script>
+    <script src="./main.js"></script>
+  </body>
+</html>
